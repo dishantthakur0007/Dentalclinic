@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rudransh Dental Care | Dental clinic</title>
+  <style>
+    :root {
+      --primary: #0ea5e9;
+      --primary-dark: #0284c7;
+      --accent: #14b8a6;
+      --bg: #f4f8fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --wa: #25d366;
+      --wa-dark: #1da851;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.94rem;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .lang-select {
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .lang-select:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-wa-nav {
+      background: var(--wa);
+      color: #fff !important;
+      padding: 0.55rem 1.05rem;
+      border-radius: 999px;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-wa-nav:hover {
+      background: var(--wa-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 4.5rem 6% 5rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+      background: radial-gradient(circle at 80% 20%, #dbeafe 0%, #f4f8fb 60%);
+      perspective: 1200px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: var(--primary-dark);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1.18;
+      margin-bottom: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.06rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-size: 0.98rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(14, 165, 233, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 30px rgba(14, 165, 233, 0.4);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(37, 211, 102, 0.28);
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-dark);
+      transform: translateY(-3px);
+    }
+
+    /* 3D Hero Showcase Card */
+    .hero-3d-wrap {
+      perspective: 1000px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-3d-card {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 1.2rem;
+      box-shadow: 0 30px 60px rgba(15, 23, 42, 0.16);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+      animation: float3d 5s ease-in-out infinite;
+    }
+
+    @keyframes float3d {
+      0%, 100% { transform: translateY(0px) rotateY(-4deg) rotateX(2deg); }
+      50% { transform: translateY(-12px) rotateY(4deg) rotateX(-2deg); }
+    }
+
+    .hero-3d-card img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      border-radius: 16px;
+      transform: translateZ(30px);
+    }
+
+    .hero-card-info {
+      padding: 1rem 0.5rem 0.4rem;
+      transform: translateZ(20px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-card-info h3 {
+      font-size: 1.1rem;
+    }
+
+    .hero-card-info span {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Section Commons */
+    section {
+      padding: 4.5rem 6%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* 3D Flip Cards for Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      perspective: 1200px;
+    }
+
+    .flip-card {
+      height: 245px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card:hover .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+    }
+
+    .flip-front {
+      background: #fff;
+      border: 1px solid rgba(14, 165, 233, 0.12);
+    }
+
+    .flip-front .icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .flip-front h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .flip-front p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .flip-back {
+      background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+      color: #fff;
+      transform: rotateY(180deg);
+    }
+
+    .flip-back h3 {
+      margin-bottom: 0.6rem;
+    }
+
+    .flip-back p {
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      opacity: 0.95;
+    }
+
+    .flip-back a {
+      background: #fff;
+      color: var(--primary-dark);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* 3D Tilt Doctor Cards */
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2.2rem;
+      perspective: 1200px;
+    }
+
+    .doctor-card {
+      background: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.09);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.25s;
+    }
+
+    .doctor-card:hover {
+      box-shadow: 0 28px 55px rgba(14, 165, 233, 0.18);
+    }
+
+    .doctor-card img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .doctor-info {
+      padding: 1.5rem;
+      transform: translateZ(20px);
+    }
+
+    .doctor-info h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .doctor-role {
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .doctor-info p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Appointment + WhatsApp Consultation Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    }
+
+    .contact-details h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .detail-item {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1.1rem;
+      color: var(--muted);
+    }
+
+    .detail-item strong {
+      color: var(--text);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+    }
+
+    /* Location & Pune Map Section */
+    .map-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 2rem;
+      align-items: stretch;
+      perspective: 1200px;
+    }
+
+    .map-info-card {
+      background: #fff;
+      padding: 2.2rem;
+      border-radius: 24px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.09);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+    }
+
+    .map-frame-wrap {
+      min-height: 360px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+      border: 4px solid #fff;
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1500;
+      background: var(--wa);
+      color: #fff;
+      padding: 0.85rem 1.3rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.45);
+      animation: pulseWa 2.5s infinite;
+    }
+
+    @keyframes pulseWa {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 6%;
+      background: #0f172a;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .contact-grid, .map-grid {
+        grid-template-columns: 1fr;
+      }
+      nav a:not(.btn-wa-nav) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">🦷 Rudransh <span>Dental Care</span></div>
+    <nav>
+      <a href="#services" data-i18n="navServices">Services</a>
+      <a href="#doctors" data-i18n="navDoctors">Doctors</a>
+      <a href="#book" data-i18n="navBook">Book Visit</a>
+      <a href="#location" data-i18n="navLocation">Location</a>
+      <select id="languageSwitcher" class="lang-select" aria-label="Select Language">
+        <option value="en">English</option>
+        <option value="hinglish">Hinglish</option>
+        <option value="mr">मराठी (Marathi)</option>
+        <option value="hi">हिंदी (Hindi)</option>
+      </select>
+      <a id="navWaBtn" class="btn-wa-nav" href="#" target="_blank" data-i18n="navWa">
+        WhatsApp Consult
+      </a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div>
+      <span class="hero-badge" data-i18n="heroBadge">✨ Advanced 3D Digital Dentistry</span>
+      <h1 data-i18n="heroTitle">Creating Confident, Pain-Free Smiles</h1>
+      <p data-i18n="heroDesc">
+        From invisible aligners and dental implants to gentle pediatric care, our specialist team uses modern 3D imaging for accurate, comfortable treatments.
+      </p>
+      <div class="hero-actions">
+        <a href="#book" class="btn btn-primary" data-i18n="btnBook">Book Appointment</a>
+        <a id="heroWaBtn" href="#" target="_blank" class="btn btn-wa" data-i18n="btnWaHero">
+          💬 Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-3d-wrap">
+      <div class="hero-3d-card tilt-card">
+        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80" alt="Dental Clinic Care" />
+        <div class="hero-card-info">
+          <div>
+            <h3>Dr. Priya Sharma</h3>
+            <small style="color:#64748b;" data-i18n="heroDocRole">Chief Dental Surgeon</small>
+          </div>
+          <span data-i18n="heroDocExp">12+ Yrs Exp</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services (3D Flip Cards) -->
+  <section id="services">
+    <div class="section-title">
+      <h2 data-i18n="servicesTitle">Our Dental Services</h2>
+      <p data-i18n="servicesSub">Hover over any card to flip it in 3D and see treatment details.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="icon">🦷</div>
+            <h3 data-i18n="s1Title">Root Canal Therapy</h3>
+            <p data-i18n="hoverMore">Hover to learn more →</p>
+          </div>
+          <div class="flip-back">
+            <h3 data-i18n="s1BackTitle">Painless RCT</h3>
+            <p data-i18n="s1Desc">Single-sitting microscopic root canal treatments with digital X-rays and zero stress.</p>
+            <a href="#book" data-i18n="bookNow">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="icon">😁</div>
+            <h3 data-i18n="s2Title">Braces & Aligners</h3>
+            <p data-i18n="hoverMore">Hover to learn more →</p>
+          </div>
+          <div class="flip-back">
+            <h3 data-i18n="s2BackTitle">Clear Aligners</h3>
+            <p data-i18n="s2Desc">Custom 3D-printed invisible aligners and modern self-ligating braces for all ages.</p>
+            <a href="#book" data-i18n="bookNow">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="icon">✨</div>
+            <h3 data-i18n="s3Title">Teeth Whitening</h3>
+            <p data-i18n="hoverMore">Hover to learn more →</p>
+          </div>
+          <div class="flip-back">
+            <h3 data-i18n="s3BackTitle">Laser Whitening</h3>
+            <p data-i18n="s3Desc">Safe, enamel-friendly in-clinic whitening that brightens your smile by up to 6 shades.</p>
+            <a href="#book" data-i18n="bookNow">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="icon">🛡️</div>
+            <h3 data-i18n="s4Title">Dental Implants</h3>
+            <p data-i18n="hoverMore">Hover to learn more →</p>
+          </div>
+          <div class="flip-back">
+            <h3 data-i18n="s4BackTitle">Permanent Implants</h3>
+            <p data-i18n="s4Desc">Swiss-grade titanium implants designed to look, feel, and function like natural teeth.</p>
+            <a href="#book" data-i18n="bookNow">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Doctors Section (3D Tilt Cards) -->
+  <section id="doctors" style="background:#edf4f9;">
+    <div class="section-title">
+      <h2 data-i18n="doctorsTitle">Meet Our Specialists</h2>
+      <p data-i18n="doctorsSub">Move your cursor over each doctor's card for an interactive 3D tilt effect.</p>
+    </div>
+
+    <div class="doctors-grid">
+      <div class="doctor-card tilt-card">
+        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80" alt="Dr. Priya Sharma" />
+        <div class="doctor-info">
+          <h3>Dr. Priya Sharma</h3>
+          <div class="doctor-role" data-i18n="d1Role">BDS, MDS — Endodontist</div>
+          <p data-i18n="d1Desc">Specialist in microscopic root canals, smile makeovers, and pain-free restorative dentistry.</p>
+          <a id="d1Wa" href="#" target="_blank" class="btn btn-wa" style="padding:0.55rem 1rem; font-size:0.88rem;" data-i18n="d1Btn">WhatsApp Dr. Priya</a>
+        </div>
+      </div>
+
+      <div class="doctor-card tilt-card">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=80" alt="Dr. Rohan Mehta" />
+        <div class="doctor-info">
+          <h3>Dr. Rohan Mehta</h3>
+          <div class="doctor-role" data-i18n="d2Role">BDS, MDS — Orthodontist</div>
+          <p data-i18n="d2Desc">Certified clear aligner provider helping teens and adults achieve perfectly aligned smiles.</p>
+          <a id="d2Wa" href="#" target="_blank" class="btn btn-wa" style="padding:0.55rem 1rem; font-size:0.88rem;" data-i18n="d2Btn">WhatsApp Dr. Rohan</a>
+        </div>
+      </div>
+
+      <div class="doctor-card tilt-card">
+        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=700&q=80" alt="Dr. Ananya Nair" />
+        <div class="doctor-info">
+          <h3>Dr. Ananya Nair</h3>
+          <div class="doctor-role" data-i18n="d3Role">BDS, MDS — Pediatric Dentist</div>
+          <p data-i18n="d3Desc">Gentle, child-friendly dental care focused on preventive checkups and habit counseling.</p>
+          <a id="d3Wa" href="#" target="_blank" class="btn btn-wa" style="padding:0.55rem 1rem; font-size:0.88rem;" data-i18n="d3Btn">WhatsApp Dr. Ananya</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appointment Form (Submits directly to WhatsApp) -->
+  <section id="book">
+    <div class="section-title">
+      <h2 data-i18n="bookTitle">Book Your Consultation</h2>
+      <p data-i18n="bookSub">Fill out the form below to instantly send your appointment request on WhatsApp.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-details">
+        <h3 data-i18n="clinicInfoTitle">Clinic Information</h3>
+        <div class="detail-item">📍 <div><strong data-i18n="addrLabel">Address:</strong><br/><span data-i18n="addrVal">102, Wellness Plaza, MG Road, Pune</span></div></div>
+        <div class="detail-item">🕒 <div><strong data-i18n="timeLabel">Timings:</strong><br/><span data-i18n="timeVal">Mon – Sat: 9:30 AM – 8:30 PM | Sun: Emergency Only</span></div></div>
+        <div class="detail-item">📞 <div><strong data-i18n="phoneLabel">Phone / WhatsApp:</strong><br/>+91 98765 43210</div></div>
+        <div class="detail-item">🚑 <div><strong data-i18n="emergLabel">Emergency Dental Care:</strong><br/><span data-i18n="emergVal">Same-day slots available for toothache & trauma.</span></div></div>
+      </div>
+
+      <form id="waForm">
+        <input type="text" id="name" data-i18n-placeholder="phName" placeholder="Your Full Name" required />
+        <input type="tel" id="phone" data-i18n-placeholder="phPhone" placeholder="Mobile Number" required />
+        <select id="service">
+          <option value="General Checkup & Cleaning" data-i18n="opt1">General Checkup & Cleaning</option>
+          <option value="Root Canal Therapy" data-i18n="opt2">Root Canal Therapy</option>
+          <option value="Braces / Clear Aligners" data-i18n="opt3">Braces / Clear Aligners</option>
+          <option value="Teeth Whitening" data-i18n="opt4">Teeth Whitening</option>
+          <option value="Dental Implants" data-i18n="opt5">Dental Implants</option>
+          <option value="Pediatric Dental Care" data-i18n="opt6">Pediatric Dental Care</option>
+        </select>
+        <input type="date" id="date" required />
+        <textarea id="message" rows="3" data-i18n-placeholder="phMsg" placeholder="Briefly describe your dental concern (optional)..."></textarea>
+        <button type="submit" class="btn btn-wa" style="justify-content:center;" data-i18n="btnSubmit">
+          Send Appointment via WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Location & Interactive Pune Map Section -->
+  <section id="location" style="background: #edf4f9;">
+    <div class="section-title">
+      <h2 data-i18n="mapTitle">Find Our Clinic in Pune</h2>
+      <p data-i18n="mapSub">Visit us at MG Road, Pune or open directions directly in Google Maps.</p>
+    </div>
+
+    <div class="map-grid">
+      <div class="map-info-card tilt-card">
+        <div style="font-size: 2.2rem; margin-bottom: 0.75rem;">📍</div>
+        <h3>Apex Dental Care — Pune</h3>
+        <p style="color: #64748b; margin-bottom: 1.2rem;" data-i18n="mapAddress">
+          102, Wellness Plaza, MG Road, Camp, Pune, Maharashtra 411001
+        </p>
+
+        <div class="detail-item">🕒 <div><strong data-i18n="timeLabel">Timings:</strong> <span data-i18n="timeVal">Mon – Sat: 9:30 AM – 8:30 PM | Sun: Emergency Only</span></div></div>
+        <div class="detail-item">🅿️ <div><strong data-i18n="parkingLabel">Parking:</strong> <span data-i18n="parkingVal">Free patient parking available</span></div></div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.4rem;">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=MG+Road+Pune+Maharashtra"
+            target="_blank"
+            class="btn btn-primary"
+            data-i18n="btnDirections"
+          >
+            🧭 Get Directions
+          </a>
+          <a
+            id="mapWaBtn"
+            href="https://wa.me/919876543210?text=Hello!%20Please%20share%20your%20live%20Pune%20clinic%20location."
+            target="_blank"
+            class="btn btn-wa"
+            data-i18n="btnShareLoc"
+          >
+            💬 Send Location
+          </a>
+        </div>
+      </div>
+
+      <div class="map-frame-wrap">
+        <iframe
+          title="Apex Dental Care Pune Location"
+          src="https://www.google.com/maps?q=MG+Road,Pune,Maharashtra,India&output=embed"
+          width="100%"
+          height="100%"
+          style="border: 0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp Consultation Button -->
+  <a id="floatingWaBtn" class="floating-wa" href="#" target="_blank" data-i18n="floatWa">
+    💬 WhatsApp Consult
+  </a>
+
+  <footer data-i18n="footerText">
+    © 2026 Apex Dental Care. Replace 919876543210 with your real clinic WhatsApp number.
+  </footer>
+
+  <script>
+    const CLINIC_WHATSAPP = "919876543210";
+
+    const translations = {
+      en: {
+        navServices: "Services", navDoctors: "Doctors", navBook: "Book Visit", navLocation: "Location", navWa: "WhatsApp Consult",
+        heroBadge: "✨ Advanced 3D Digital Dentistry",
+        heroTitle: "Creating Confident, Pain-Free Smiles",
+        heroDesc: "From invisible aligners and dental implants to gentle pediatric care, our specialist team uses modern 3D imaging for accurate, comfortable treatments.",
+        btnBook: "Book Appointment", btnWaHero: "💬 Chat on WhatsApp",
+        heroDocRole: "Chief Dental Surgeon", heroDocExp: "12+ Yrs Exp",
+        servicesTitle: "Our Dental Services", servicesSub: "Hover over any card to flip it in 3D and see treatment details.",
+        hoverMore: "Hover to learn more →", bookNow: "Book Now",
+        s1Title: "Root Canal Therapy", s1BackTitle: "Painless RCT", s1Desc: "Single-sitting microscopic root canal treatments with digital X-rays and zero stress.",
+        s2Title: "Braces & Aligners", s2BackTitle: "Clear Aligners", s2Desc: "Custom 3D-printed invisible aligners and modern self-ligating braces for all ages.",
+        s3Title: "Teeth Whitening", s3BackTitle: "Laser Whitening", s3Desc: "Safe, enamel-friendly in-clinic whitening that brightens your smile by up to 6 shades.",
+        s4Title: "Dental Implants", s4BackTitle: "Permanent Implants", s4Desc: "Swiss-grade titanium implants designed to look, feel, and function like natural teeth.",
+        doctorsTitle: "Meet Our Specialists", doctorsSub: "Move your cursor over each doctor's card for an interactive 3D tilt effect.",
+        d1Role: "BDS, MDS — Endodontist", d1Desc: "Specialist in microscopic root canals, smile makeovers, and pain-free restorative dentistry.", d1Btn: "WhatsApp Dr. Priya",
+        d2Role: "BDS, MDS — Orthodontist", d2Desc: "Certified clear aligner provider helping teens and adults achieve perfectly aligned smiles.", d2Btn: "WhatsApp Dr. Rohan",
+        d3Role: "BDS, MDS — Pediatric Dentist", d3Desc: "Gentle, child-friendly dental care focused on preventive checkups and habit counseling.", d3Btn: "WhatsApp Dr. Ananya",
+        bookTitle: "Book Your Consultation", bookSub: "Fill out the form below to instantly send your appointment request on WhatsApp.",
+        clinicInfoTitle: "Clinic Information", addrLabel: "Address:", addrVal: "102, Wellness Plaza, MG Road, Pune",
+        timeLabel: "Timings:", timeVal: "Mon – Sat: 9:30 AM – 8:30 PM | Sun: Emergency Only",
+        phoneLabel: "Phone / WhatsApp:", emergLabel: "Emergency Dental Care:", emergVal: "Same-day slots available for toothache & trauma.",
+        phName: "Your Full Name", phPhone: "Mobile Number", phMsg: "Briefly describe your dental concern (optional)...",
+        opt1: "General Checkup & Cleaning", opt2: "Root Canal Therapy", opt3: "Braces / Clear Aligners",
+        opt4: "Teeth Whitening", opt5: "Dental Implants", opt6: "Pediatric Dental Care",
+        btnSubmit: "Send Appointment via WhatsApp", floatWa: "💬 WhatsApp Consult",
+        mapTitle: "Find Our Clinic in Pune", mapSub: "Visit us at MG Road, Pune or open directions directly in Google Maps.",
+        mapAddress: "102, Wellness Plaza, MG Road, Camp, Pune, Maharashtra 411001",
+        parkingLabel: "Parking:", parkingVal: "Free patient parking available",
+        btnDirections: "🧭 Get Directions", btnShareLoc: "💬 Send Location",
+        waDefault: "Hello Apex Dental Care! I would like to book a consultation.",
+        footerText: "© 2026 Apex Dental Care. Replace 919876543210 with your real clinic WhatsApp number."
+      },
+      hinglish: {
+        navServices: "Services", navDoctors: "Doctors", navBook: "Book Karein", navLocation: "Location", navWa: "WhatsApp Consult",
+        heroBadge: "✨ Advanced 3D Digital Dentistry",
+        heroTitle: "Ab Milegi Confident Aur Bina Dard Wali Smile",
+        heroDesc: "Invisible aligners aur dental implants se lekar bachchon ke gentle dental care tak, hamari specialist team 3D technology se comfortable treatment deti hai.",
+        btnBook: "Appointment Book Karein", btnWaHero: "💬 WhatsApp Par Baat Karein",
+        heroDocRole: "Chief Dental Surgeon", heroDocExp: "12+ Saal Exp",
+        servicesTitle: "Hamari Dental Services", servicesSub: "Details dekhne ke liye kisi bhi card par mouse hover karein (3D Flip).",
+        hoverMore: "Zyada jaane ke liye hover karein →", bookNow: "Book Karein",
+        s1Title: "Root Canal (RCT)", s1BackTitle: "Bina Dard Ka RCT", s1Desc: "Digital X-ray ke saath single-sitting painless root canal treatment.",
+        s2Title: "Braces & Aligners", s2BackTitle: "Invisible Aligners", s2Desc: "Sabhi age groups ke liye custom 3D-printed clear aligners aur modern braces.",
+        s3Title: "Teeth Whitening", s3BackTitle: "Laser Whitening", s3Desc: "Safe in-clinic whitening jo aapke daanton ko 6 shades tak chamka de.",
+        s4Title: "Dental Implants", s4BackTitle: "Permanent Implants", s4Desc: "Natural daanton jaise dikhne aur kaam karne wale Swiss-grade titanium implants.",
+        doctorsTitle: "Hamare Specialist Doctors", doctorsSub: "3D tilt effect dekhne ke liye doctor ke card par cursor ghumayein.",
+        d1Role: "BDS, MDS — Endodontist", d1Desc: "Microscopic root canal, smile makeover aur painless dentistry ki specialist.", d1Btn: "Dr. Priya Ko WhatsApp Karein",
+        d2Role: "BDS, MDS — Orthodontist", d2Desc: "Certified clear aligner provider jo aapki smile ko perfectly align karte hain.", d2Btn: "Dr. Rohan Ko WhatsApp Karein",
+        d3Role: "BDS, MDS — Pediatric Dentist", d3Desc: "Bachchon ke liye friendly aur gentle dental checkups aur care.", d3Btn: "Dr. Ananya Ko WhatsApp Karein",
+        bookTitle: "Apna Consultation Book Karein", bookSub: "Form fill karein aur turant WhatsApp par appointment request bhejein.",
+        clinicInfoTitle: "Clinic Ki Jankari", addrLabel: "Address:", addrVal: "102, Wellness Plaza, MG Road, Pune",
+        timeLabel: "Timings:", timeVal: "Som – Shani: 9:30 AM – 8:30 PM | Ravi: Sirf Emergency",
+        phoneLabel: "Phone / WhatsApp:", emergLabel: "Emergency Dental Care:", emergVal: "Daant dard ya chot ke liye same-day slots available hain.",
+        phName: "Aapka Poora Naam", phPhone: "Mobile Number", phMsg: "Apni dental problem briefly batayein (optional)...",
+        opt1: "General Checkup & Cleaning", opt2: "Root Canal Therapy", opt3: "Braces / Clear Aligners",
+        opt4: "Teeth Whitening", opt5: "Dental Implants", opt6: "Pediatric Dental Care",
+        btnSubmit: "WhatsApp Par Appointment Bhejein", floatWa: "💬 WhatsApp Consult",
+        mapTitle: "Pune Mein Hamara Clinic", mapSub: "MG Road, Pune par aayein ya Google Maps par directions kholein.",
+        mapAddress: "102, Wellness Plaza, MG Road, Camp, Pune, Maharashtra 411001",
+        parkingLabel: "Parking:", parkingVal: "Free patient parking available hai",
+        btnDirections: "🧭 Directions Dekhein", btnShareLoc: "💬 Location Mangayein",
+        waDefault: "Namaste Apex Dental Care! Mujhe consultation book karna hai.",
+        footerText: "© 2026 Apex Dental Care. Apna real WhatsApp number 919876543210 ki jagah daalein."
+      },
+      mr: {
+        navServices: "सेवा", navDoctors: "डॉक्टर", navBook: "अपॉइंटमेंट", navLocation: "पत्ता", navWa: "व्हॉट्सॲप सल्ला",
+        heroBadge: "✨ आधुनिक ३डी डिजिटल दंतचिकित्सा",
+        heroTitle: "आत्मविश्वासपूर्ण आणि वेदनारहित स्मितहास्य",
+        heroDesc: "इनव्हिजिबल अलाइनर्स आणि डेंटल इम्प्लांट्सपासून ते लहान मुलांच्या दंतोपचारांपर्यंत, आमची तज्ज्ञ टीम आधुनिक ३डी तंत्रज्ञानाने अचूक आणि सुरक्षित उपचार करते.",
+        btnBook: "अपॉइंटमेंट बुक करा", btnWaHero: "💬 व्हॉट्सॲपवर चॅट करा",
+        heroDocRole: "मुख्य दंत शल्यचिकित्सक", heroDocExp: "१२+ वर्षे अनुभव",
+        servicesTitle: "आमच्या दंत सेवा", servicesSub: "उपचारांची माहिती पाहण्यासाठी कोणत्याही कार्डवर माउस ठेवा.",
+        hoverMore: "अधिक माहितीसाठी होव्हर करा →", bookNow: "बुक करा",
+        s1Title: "रूट कॅनाल उपचार", s1BackTitle: "वेदनारहित RCT", s1Desc: "डिजिटल एक्स-रे सह एकाच बैठकीत वेदनारहित रूट कॅनाल उपचार.",
+        s2Title: "ब्रेसेस आणि अलाइनर्स", s2BackTitle: "इनव्हिजिबल अलाइनर्स", s2Desc: "सर्व वयोगटांसाठी आधुनिक ३डी क्लिअर अलाइनर्स आणि ब्रेसेस.",
+        s3Title: "दातांचे व्हायटनिंग", s3BackTitle: "लेझर व्हायटनिंग", s3Desc: "सुरक्षित उपचार जे तुमचे हास्य ६ शेड्सपर्यंत उजळवतात.",
+        s4Title: "डेंटल इम्प्लांट्स", s4BackTitle: "कायमस्वरूपी इम्प्लांट्स", s4Desc: "नैसर्गिक दातांप्रमाणे दिसणारे आणि काम करणारे टायटॅनियम इम्प्लांट्स.",
+        doctorsTitle: "आमचे तज्ज्ञ डॉक्टर", doctorsSub: "३डी टिल्ट इफेक्टसाठी डॉक्टरच्या कार्डवर माउस फिरवा.",
+        d1Role: "BDS, MDS — एंडोडोंटिस्ट", d1Desc: "मायक्रोस्कोपिक रूट कॅनाल आणि स्माइल मेकओव्हर तज्ज्ञ.", d1Btn: "डॉ. प्रिया यांना व्हॉट्सॲप करा",
+        d2Role: "BDS, MDS — ऑर्थोडोंटिस्ट", d2Desc: "प्रमाणित क्लिअर अलाइनर तज्ज्ञ.", d2Btn: "डॉ. रोहन यांना व्हॉट्सॲप करा",
+        d3Role: "BDS, MDS — बाल दंतचिकित्सक", d3Desc: "लहान मुलांसाठी प्रेमळ आणि सुरक्षित दंतोपचार.", d3Btn: "डॉ. अनन्या यांना व्हॉट्सॲप करा",
+        bookTitle: "तुमचा सल्ला बुक करा", bookSub: "खालील फॉर्म भरा आणि व्हॉट्सॲपवर त्वरित अपॉइंटमेंट पाठवा.",
+        clinicInfoTitle: "क्लिनिकची माहिती", addrLabel: "पत्ता:", addrVal: "१०२, वेलनेस प्लाझा, एमजी रोड, पुणे",
+        timeLabel: "वेळ:", timeVal: "सोम – शनि: स. ९:३० ते रा. ८:३० | रवि: फक्त आपत्कालीन",
+        phoneLabel: "फोन / व्हॉट्सॲप:", emergLabel: "आपत्कालीन दंत सेवा:", emergVal: "दातदुखीसाठी त्याच दिवशी स्लॉट उपलब्ध.",
+        phName: "तुमचे पूर्ण नाव", phPhone: "मोबाईल नंबर", phMsg: "तुमची दंत समस्या थोडक्यात लिहा (ऐच्छिक)...",
+        opt1: "सामान्य तपासणी आणि क्लिनिंग", opt2: "रूट कॅनाल उपचार", opt3: "ब्रेसेस / क्लिअर अलाइनर्स",
+        opt4: "दातांचे व्हायटनिंग", opt5: "डेंटल इम्प्लांट्स", opt6: "लहान मुलांची दंत सेवा",
+        btnSubmit: "व्हॉट्सॲपवर अपॉइंटमेंट पाठवा", floatWa: "💬 व्हॉट्सॲप सल्ला",
+        mapTitle: "पुण्यातील आमचे क्लिनिक", mapSub: "एमजी रोड, पुणे येथे भेट द्या किंवा गुगल मॅप्सवर दिशा पहा.",
+        mapAddress: "१०२, वेलनेस प्लाझा, एमजी रोड, कॅम्प, पुणे, महाराष्ट्र ४११००१",
+        parkingLabel: "पार्किंग:", parkingVal: "रुग्णांसाठी मोफत पार्किंग उपलब्ध",
+        btnDirections: "🧭 दिशा पहा", btnShareLoc: "💬 लोकेशन मागवा",
+        waDefault: "नमस्कार अपेक्स डेंटल केअर! मला अपॉइंटमेंट बुक करायची आहे.",
+        footerText: "© 2026 Apex Dental Care. 919876543210 ऐवजी तुमचा खरा व्हॉट्सॲप नंबर टाका."
+      },
+      hi: {
+        navServices: "सेवाएं", navDoctors: "डॉक्टर", navBook: "अपॉइंटमेंट", navLocation: "लोकेशन", navWa: "व्हाट्सऐप सलाह",
+        heroBadge: "✨ आधुनिक 3D डिजिटल डेंटिस्ट्री",
+        heroTitle: "आत्मविश्वास भरी और दर्द-रहित मुस्कान",
+        heroDesc: "इनविजिबल अलाइनर्स और डेंटल इम्प्लांट्स से लेकर बच्चों की देखभाल तक, हमारी विशेषज्ञ टीम आधुनिक 3D तकनीक से आरामदायक इलाज करती है।",
+        btnBook: "अपॉइंटमेंट बुक करें", btnWaHero: "💬 व्हाट्सऐप पर चैट करें",
+        heroDocRole: "मुख्य दंत चिकित्सक", heroDocExp: "12+ वर्ष अनुभव",
+        servicesTitle: "हमारी दंत सेवाएं", servicesSub: "उपचार की जानकारी देखने के लिए किसी भी कार्ड पर होवर करें।",
+        hoverMore: "अधिक जानने के लिए होवर करें →", bookNow: "बुक करें",
+        s1Title: "रूट कैनाल थेरेपी", s1BackTitle: "दर्द-रहित RCT", s1Desc: "डिजिटल एक्स-रे के साथ एक ही सिटिंग में बिना दर्द के रूट कैनाल।",
+        s2Title: "ब्रेसेस और अलाइनर्स", s2BackTitle: "क्लियर अलाइनर्स", s2Desc: "सभी उम्र के लोगों के लिए कस्टम 3D क्लियर अलाइनर्स और ब्रेसेस।",
+        s3Title: "दांतों की सफेदी", s3BackTitle: "लेजर व्हाइटनिंग", s3Desc: "सुरक्षित उपचार जो आपकी मुस्कान को 6 शेड्स तक चमका दे।",
+        s4Title: "डेंटल इम्प्लांट्स", s4BackTitle: "स्थायी इम्प्लांट्स", s4Desc: "प्राकृतिक दांतों जैसे दिखने और काम करने वाले टाइटेनियम इम्प्लांट्स।",
+        doctorsTitle: "हमारे विशेषज्ञ डॉक्टर", doctorsSub: "3D टिल्ट इफेक्ट के लिए डॉक्टर के कार्ड पर कर्सर घुमाएं।",
+        d1Role: "BDS, MDS — एंडोडोंटिस्ट", d1Desc: "माइक्रोस्कोपिक रूट कैनाल और स्माइल मेकओवर विशेषज्ञ।", d1Btn: "डॉ. प्रिया को व्हाट्सऐप करें",
+        d2Role: "BDS, MDS — ऑर्थोडोंटिस्ट", d2Desc: "प्रमाणित क्लियर अलाइनर विशेषज्ञ।", d2Btn: "डॉ. रोहन को व्हाट्सऐप करें",
+        d3Role: "BDS, MDS — बाल दंत चिकित्सक", d3Desc: "बच्चों के लिए कोमल और सुरक्षित दंत देखभाल।", d3Btn: "डॉ. अनन्या को व्हाट्सऐप करें",
+        bookTitle: "अपना परामर्श बुक करें", bookSub: "नीचे दिया गया फॉर्म भरें और तुरंत व्हाट्सऐप पर अपॉइंटमेंट भेजें।",
+        clinicInfoTitle: "क्लिनिक की जानकारी", addrLabel: "पता:", addrVal: "102, वेलनेस प्लाजा, एमजी रोड, पुणे",
+        timeLabel: "समय:", timeVal: "सोम – शनि: सुबह 9:30 – रात 8:30 | रवि: केवल आपातकालीन",
+        phoneLabel: "फोन / व्हाट्सऐप:", emergLabel: "आपातकालीन दंत सेवा:", emergVal: "दांत दर्द के लिए उसी दिन स्लॉट उपलब्ध।",
+        phName: "आपका पूरा नाम", phPhone: "मोबाइल नंबर", phMsg: "अपनी समस्या संक्षेप में लिखें (वैकल्पिक)...",
+        opt1: "सामान्य जांच और सफाई", opt2: "रूट कैनाल थेरेपी", opt3: "ब्रेसेस / क्लियर अलाइनर्स",
+        opt4: "दांतों की सफेदी", opt5: "डेंटल इम्प्लांट्स", opt6: "बच्चों की दंत देखभाल",
+        btnSubmit: "व्हाट्सऐप पर अपॉइंटमेंट भेजें", floatWa: "💬 व्हाट्सऐप सलाह",
+        mapTitle: "पुणे में हमारा क्लिनिक", mapSub: "एमजी रोड, पुणे पर आएं या गूगल मैप्स में रास्ता देखें।",
+        mapAddress: "102, वेलनेस प्लाजा, एमजी रोड, कैंप, पुणे, महाराष्ट्र 411001",
+        parkingLabel: "पार्किंग:", parkingVal: "मरीजों के लिए मुफ्त पार्किंग उपलब्ध",
+        btnDirections: "🧭 रास्ता देखें", btnShareLoc: "💬 लोकेशन मंगाएं",
+        waDefault: "नमस्ते अपेक्स डेंटल केयर! मुझे परामर्श बुक करना है।",
+        footerText: "© 2026 Apex Dental Care. 919876543210 की जगह अपना असली व्हाट्सऐप नंबर डालें।"
+      }
+    };
+
+    function applyLanguage(lang) {
+      const t = translations[lang] || translations.en;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (t[key]) el.placeholder = t[key];
+      });
+
+      const waLink = `https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent(t.waDefault)}`;
+      document.getElementById("navWaBtn").href = waLink;
+      document.getElementById("heroWaBtn").href = waLink;
+      document.getElementById("floatingWaBtn").href = waLink;
+      document.getElementById("d1Wa").href = `https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent("Hello Dr. Priya, " + t.waDefault)}`;
+      document.getElementById("d2Wa").href = `https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent("Hello Dr. Rohan, " + t.waDefault)}`;
+      document.getElementById("d3Wa").href = `https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent("Hello Dr. Ananya, " + t.waDefault)}`;
+    }
+
+    document.getElementById("languageSwitcher").addEventListener("change", (e) => {
+      applyLanguage(e.target.value);
+    });
+
+    // Initialize default language
+    applyLanguage("en");
+
+    // Interactive 3D Tilt Effect on Mouse Move
+    document.querySelectorAll(".tilt-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -8;
+        const rotateY = ((x - centerX) / centerX) * 8;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+
+    // Send Appointment Form straight to WhatsApp
+    document.getElementById("waForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const service = document.getElementById("service").value;
+      const date = document.getElementById("date").value;
+      const message = document.getElementById("message").value.trim();
+
+      const text =
+        `Hello Apex Dental Care!%0A` +
+        `I'd like to book an appointment:%0A` +
+        `*Name:* ${encodeURIComponent(name)}%0A` +
+        `*Phone:* ${encodeURIComponent(phone)}%0A` +
+        `*Service:* ${encodeURIComponent(service)}%0A` +
+        `*Preferred Date:* ${encodeURIComponent(date)}%0A` +
+        `*Note:* ${encodeURIComponent(message || "None")}`;
+
+      window.open(`https://wa.me/${CLINIC_WHATSAPP}?text=${text}`, "_blank");
+    });
+  </script>
+</body>
+</html>
